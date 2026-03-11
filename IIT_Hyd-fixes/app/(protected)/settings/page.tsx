@@ -11,7 +11,8 @@ import { Switch } from '@/components/ui/switch'
 import { useTheme } from '@/hooks/use-theme'
 import { useUser } from '@clerk/nextjs'
 import { Badge } from '@/components/ui/badge'
-import { CheckCircle2, XCircle, AlertCircle } from 'lucide-react'
+import { CheckCircle2, XCircle, AlertCircle, ArrowRightLeft, Building2, TrendingUp, Moon, Sun, Monitor } from 'lucide-react'
+import { Slider } from '@/components/ui/slider'
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
@@ -20,28 +21,75 @@ export default function SettingsPage() {
   const [capitalCost, setCapitalCost] = useState('12.0')
   const [baseRate, setBaseRate] = useState('8.5')
   const [regulatoryBuffer, setRegulatoryBuffer] = useState('2.5')
+  
+  // Currency converter state
+  const [amount, setAmount] = useState('100000')
+  const [fromCurrency, setFromCurrency] = useState('INR')
+  const [toCurrency, setToCurrency] = useState('USD')
+  
+  // Portfolio companies state
+  const [selectedCompanies, setSelectedCompanies] = useState([
+    { name: 'Reliance Industries', symbol: 'RELIANCE', allocation: '15%' },
+    { name: 'HDFC Bank', symbol: 'HDFCBANK', allocation: '12%' },
+    { name: 'Infosys', symbol: 'INFY', allocation: '10%' },
+    { name: 'TCS', symbol: 'TCS', allocation: '10%' },
+    { name: 'ICICI Bank', symbol: 'ICICIBANK', allocation: '8%' },
+  ])
+  
+  // Exchange rates (mock)
+  const exchangeRates: Record<string, number> = {
+    INR: 1,
+    USD: 0.012,
+    EUR: 0.011,
+    GBP: 0.0095,
+    JPY: 1.85,
+    SGD: 0.016,
+    AED: 0.044,
+  }
+  
+  const convertCurrency = () => {
+    const amountNum = parseFloat(amount) || 0
+    const inrAmount = fromCurrency === 'INR' ? amountNum : amountNum / exchangeRates[fromCurrency]
+    const result = fromCurrency === toCurrency ? amountNum : inrAmount * exchangeRates[toCurrency]
+    return result.toFixed(2)
+  }
+  
+  const indianCompanies = [
+    { name: 'Reliance Industries', symbol: 'RELIANCE.NS', sector: 'Energy' },
+    { name: 'Tata Consultancy Services', symbol: 'TCS.NS', sector: 'IT' },
+    { name: 'HDFC Bank', symbol: 'HDFCBANK.NS', sector: 'Banking' },
+    { name: 'Infosys', symbol: 'INFY.NS', sector: 'IT' },
+    { name: 'ICICI Bank', symbol: 'ICICIBANK.NS', sector: 'Banking' },
+    { name: 'Bharti Airtel', symbol: 'BHARTIARTL.NS', sector: 'Telecom' },
+    { name: 'State Bank of India', symbol: 'SBIN.NS', sector: 'Banking' },
+    { name: 'Larsen & Toubro', symbol: 'LT.NS', sector: 'Infrastructure' },
+    { name: 'Asian Paints', symbol: 'ASIANPAINT.NS', sector: 'FMCG' },
+    { name: 'Maruti Suzuki', symbol: 'MARUTI.NS', sector: 'Automotive' },
+  ]
 
   return (
-    <div className="p-8 space-y-6">
+    <div className="p-4 md:p-8 space-y-6 overflow-auto">
       <div>
-        <h1>Settings</h1>
+        <h1 className="text-2xl md:text-3xl font-bold">Settings</h1>
         <p className="text-xs text-muted-foreground uppercase tracking-widest mt-2">
           System Configuration & Preferences
         </p>
       </div>
 
       <Tabs defaultValue="user" className="space-y-6">
-        <TabsList className="bg-secondary">
-          <TabsTrigger value="user">User Settings</TabsTrigger>
-          <TabsTrigger value="organization">Organization</TabsTrigger>
-          <TabsTrigger value="model">Model Configuration</TabsTrigger>
-          <TabsTrigger value="integrations">API Integrations</TabsTrigger>
-          <TabsTrigger value="audit">Audit Logs</TabsTrigger>
+        <TabsList className="bg-secondary grid grid-cols-3 md:grid-cols-7 h-auto">
+          <TabsTrigger value="user" className="text-xs">User</TabsTrigger>
+          <TabsTrigger value="organization" className="text-xs">Organization</TabsTrigger>
+          <TabsTrigger value="model" className="text-xs">Model</TabsTrigger>
+          <TabsTrigger value="integrations" className="text-xs">API</TabsTrigger>
+          <TabsTrigger value="portfolio" className="text-xs">Portfolio</TabsTrigger>
+          <TabsTrigger value="converter" className="text-xs">Converter</TabsTrigger>
+          <TabsTrigger value="audit" className="text-xs">Audit</TabsTrigger>
         </TabsList>
 
         {/* User Settings */}
         <TabsContent value="user" className="space-y-6">
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Profile Information</h3>
             <div className="space-y-4">
               <div>
@@ -71,29 +119,52 @@ export default function SettingsPage() {
             </div>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Appearance</h3>
             <div className="space-y-4">
               <div>
-                <Label className="text-xs">Theme</Label>
-                <Select value={theme} onValueChange={(value: any) => setTheme(value)}>
+                <Label className="text-xs">Theme Mode</Label>
+                <div className="grid grid-cols-2 gap-3 mt-2">
+                  <Button
+                    variant={theme === 'light' ? 'default' : 'outline'}
+                    className="flex flex-col items-center gap-2 h-auto py-4"
+                    onClick={() => setTheme('light')}
+                  >
+                    <Sun className="w-6 h-6" />
+                    <span className="text-xs">Light</span>
+                  </Button>
+                  <Button
+                    variant={theme === 'dark' ? 'default' : 'outline'}
+                    className="flex flex-col items-center gap-2 h-auto py-4"
+                    onClick={() => setTheme('dark')}
+                  >
+                    <Moon className="w-6 h-6" />
+                    <span className="text-xs">Dark</span>
+                  </Button>
+                </div>
+                <p className="text-xs text-muted-foreground mt-2">
+                  Choose your preferred color scheme
+                </p>
+              </div>
+              <div>
+                <Label className="text-xs">Accent Color</Label>
+                <Select defaultValue="blue">
                   <SelectTrigger className="mt-1">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="dark">Dark (Default)</SelectItem>
-                    <SelectItem value="light">Light Institutional</SelectItem>
-                    <SelectItem value="high-contrast">High Contrast</SelectItem>
+                    <SelectItem value="blue">Blue (Default)</SelectItem>
+                    <SelectItem value="green">Green</SelectItem>
+                    <SelectItem value="purple">Purple</SelectItem>
+                    <SelectItem value="orange">Orange</SelectItem>
+                    <SelectItem value="red">Red</SelectItem>
                   </SelectContent>
                 </Select>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Choose your preferred color scheme
-                </p>
               </div>
             </div>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Language & Region</h3>
             <div className="space-y-4">
               <div>
@@ -126,7 +197,7 @@ export default function SettingsPage() {
 
         {/* Organization Settings */}
         <TabsContent value="organization" className="space-y-6">
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Risk Parameters</h3>
             <div className="space-y-4">
               <div>
@@ -182,10 +253,10 @@ export default function SettingsPage() {
                 </p>
               </div>
             </div>
-            <Button className="mt-6">Save Risk Parameters</Button>
+            <Button className="mt-6 w-full md:w-auto">Save Risk Parameters</Button>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Workflow Settings</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -221,7 +292,7 @@ export default function SettingsPage() {
 
         {/* Model Configuration */}
         <TabsContent value="model" className="space-y-6">
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Risk Model Settings</h3>
             <div className="space-y-4">
               <div>
@@ -269,7 +340,7 @@ export default function SettingsPage() {
             </div>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Feature Weights</h3>
             <div className="space-y-3 text-xs">
               <div className="flex items-center justify-between">
@@ -301,7 +372,7 @@ export default function SettingsPage() {
 
         {/* API Integrations */}
         <TabsContent value="integrations" className="space-y-6">
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Integration Status</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between p-3 bg-secondary rounded">
@@ -358,7 +429,7 @@ export default function SettingsPage() {
             </div>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">API Keys</h3>
             <div className="space-y-3">
               <div>
@@ -386,9 +457,185 @@ export default function SettingsPage() {
           </Card>
         </TabsContent>
 
+        {/* Portfolio Companies */}
+        <TabsContent value="portfolio" className="space-y-6">
+          <Card className="p-4 md:p-6">
+            <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Indian Portfolio Companies</h3>
+            <p className="text-xs text-muted-foreground mb-4">
+              Configure your portfolio holdings with Indian companies for real-time monitoring
+            </p>
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {indianCompanies.map((company) => (
+                  <div
+                    key={company.symbol}
+                    className="flex items-center justify-between p-3 border rounded-lg hover:bg-secondary/50 cursor-pointer transition-colors"
+                    onClick={() => {
+                      if (!selectedCompanies.find(c => c.symbol === company.symbol)) {
+                        setSelectedCompanies([...selectedCompanies, { ...company, allocation: '5%' }])
+                      }
+                    }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <Building2 className="w-4 h-4 text-muted-foreground" />
+                      <div>
+                        <p className="text-sm font-medium">{company.name}</p>
+                        <p className="text-xs text-muted-foreground">{company.sector} • {company.symbol}</p>
+                      </div>
+                    </div>
+                    <Badge variant="outline" className="bg-green-500/10 text-green-500 border-green-500/30">
+                      Add
+                    </Badge>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Card>
+          
+          <Card className="p-4 md:p-6">
+            <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Current Holdings</h3>
+            <div className="space-y-3">
+              {selectedCompanies.map((company, idx) => (
+                <div key={idx} className="flex items-center justify-between p-3 border rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <TrendingUp className="w-4 h-4 text-blue-500" />
+                    <div>
+                      <p className="text-sm font-medium">{company.name}</p>
+                      <p className="text-xs text-muted-foreground">{company.symbol}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Input
+                      type="text"
+                      value={company.allocation}
+                      onChange={(e) => {
+                        const updated = [...selectedCompanies]
+                        updated[idx].allocation = e.target.value
+                        setSelectedCompanies(updated)
+                      }}
+                      className="w-20 text-xs"
+                    />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setSelectedCompanies(selectedCompanies.filter((_, i) => i !== idx))
+                      }}
+                    >
+                      <XCircle className="w-4 h-4 text-red-500" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 pt-4 border-t">
+              <div className="flex justify-between items-center">
+                <p className="text-sm font-medium">Total Allocation</p>
+                <Badge variant="outline">
+                  {selectedCompanies.reduce((sum, c) => sum + parseFloat(c.allocation), 0).toFixed(0)}%
+                </Badge>
+              </div>
+            </div>
+          </Card>
+        </TabsContent>
+        
+        {/* Currency Converter */}
+        <TabsContent value="converter" className="space-y-6">
+          <Card className="p-4 md:p-6">
+            <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest flex items-center gap-2">
+              <ArrowRightLeft className="w-4 h-4" />
+              Currency Converter
+            </h3>
+            <div className="space-y-4">
+              <div>
+                <Label className="text-xs">Amount</Label>
+                <Input
+                  type="number"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  className="mt-1"
+                  placeholder="Enter amount"
+                />
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label className="text-xs">From Currency</Label>
+                  <Select value={fromCurrency} onValueChange={setFromCurrency}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="INR">🇮🇳 Indian Rupee (₹)</SelectItem>
+                      <SelectItem value="USD">🇺🇸 US Dollar ($)</SelectItem>
+                      <SelectItem value="EUR">🇪🇺 Euro (€)</SelectItem>
+                      <SelectItem value="GBP">🇬🇧 British Pound (£)</SelectItem>
+                      <SelectItem value="JPY">🇯🇵 Japanese Yen (¥)</SelectItem>
+                      <SelectItem value="SGD">🇸🇬 Singapore Dollar (S$)</SelectItem>
+                      <SelectItem value="AED">🇦🇪 UAE Dirham (د.إ)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-xs">To Currency</Label>
+                  <Select value={toCurrency} onValueChange={setToCurrency}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="INR">🇮🇳 Indian Rupee (₹)</SelectItem>
+                      <SelectItem value="USD">🇺🇸 US Dollar ($)</SelectItem>
+                      <SelectItem value="EUR">🇪🇺 Euro (€)</SelectItem>
+                      <SelectItem value="GBP">🇬🇧 British Pound (£)</SelectItem>
+                      <SelectItem value="JPY">🇯🇵 Japanese Yen (¥)</SelectItem>
+                      <SelectItem value="SGD">🇸🇬 Singapore Dollar (S$)</SelectItem>
+                      <SelectItem value="AED">🇦🇪 UAE Dirham (د.إ)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              
+              <div className="p-4 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-lg border">
+                <div className="text-center space-y-2">
+                  <p className="text-xs text-muted-foreground">Converted Amount</p>
+                  <p className="text-2xl font-bold">
+                    {toCurrency === 'INR' ? '₹' : '$'}{convertCurrency()}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    1 {fromCurrency} = {(exchangeRates[toCurrency] / exchangeRates[fromCurrency]).toFixed(4)} {toCurrency}
+                  </p>
+                </div>
+              </div>
+              
+              <div className="pt-4 border-t">
+                <h4 className="text-xs font-semibold mb-2">Exchange Rate Reference</h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                  <div className="p-2 bg-secondary rounded">
+                    <p className="text-muted-foreground">1 USD</p>
+                    <p className="font-medium">₹83.50</p>
+                  </div>
+                  <div className="p-2 bg-secondary rounded">
+                    <p className="text-muted-foreground">1 EUR</p>
+                    <p className="font-medium">₹90.25</p>
+                  </div>
+                  <div className="p-2 bg-secondary rounded">
+                    <p className="text-muted-foreground">1 GBP</p>
+                    <p className="font-medium">₹105.80</p>
+                  </div>
+                  <div className="p-2 bg-secondary rounded">
+                    <p className="text-muted-foreground">1 AED</p>
+                    <p className="font-medium">₹22.75</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Card>
+        </TabsContent>
+
         {/* Audit Logs */}
         <TabsContent value="audit" className="space-y-6">
-          <Card className="p-6">
+          <Card className="p-4 md:p-6">
             <h3 className="text-sm font-semibold mb-4 uppercase tracking-widest">Recent Activity</h3>
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between p-2 bg-secondary rounded">
