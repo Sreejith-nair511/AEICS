@@ -1,0 +1,301 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@layer theme {
+  @theme inline {
+    --font-sans: 'Geist', 'Geist Fallback';
+    --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+    --font-serif: var(--font-serif, 'Playfair Display', serif);
+  }
+}
+
+@custom-variant dark (&:is(.dark *));
+
+/* Light Mode (Default) - Institutional Terminal Grade */
+:root {
+  --background: #f5f7fa;
+  --foreground: #0a0e14;
+  --card: #ffffff;
+  --card-foreground: #0a0e14;
+  --popover: #ffffff;
+  --popover-foreground: #0a0e14;
+  --primary: #0d6e5d;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f5;
+  --secondary-foreground: #475569;
+  --muted: #e2e8f0;
+  --muted-foreground: #64748b;
+  --accent: #0d6e5d;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #ffffff;
+  --ring: #0d6e5d;
+  --chart-1: #0d6e5d;
+  --chart-2: #1e40af;
+  --chart-3: #0369a1;
+  --chart-4: #7c3aed;
+  --chart-5: #dc2626;
+  --radius: 0.375rem;
+  --sidebar: #ffffff;
+  --text-primary: #0a0e14;
+  --text-secondary: #475569;
+  --sidebar-foreground: #0a0e14;
+  --sidebar-primary: #0d6e5d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef1f5;
+  --sidebar-accent-foreground: #0d6e5d;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #0d6e5d;
+  --saffron: #ff9933;
+}
+
+/* Dark Mode - Executive Terminal Grade */
+.dark {
+  --background: #1a1f2e;
+  --foreground: #f0f4f8;
+  --card: #232938;
+  --card-foreground: #f0f4f8;
+  --popover: #232938;
+  --popover-foreground: #f0f4f8;
+  --primary: #10b981;
+  --primary-foreground: #ffffff;
+  --secondary: #2a3142;
+  --secondary-foreground: #cbd5e1;
+  --muted: #2f3647;
+  --muted-foreground: #94a3b8;
+  --accent: #10b981;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #3a4152;
+  --input: #2a3142;
+  --ring: #10b981;
+  --chart-1: #10b981;
+  --chart-2: #3b82f6;
+  --chart-3: #06b6d4;
+  --chart-4: #8b5cf6;
+  --chart-5: #f43f5e;
+  --sidebar: #1e2433;
+  --sidebar-foreground: #f0f4f8;
+  --sidebar-primary: #10b981;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2a3142;
+  --sidebar-accent-foreground: #10b981;
+  --sidebar-border: #3a4152;
+  --sidebar-ring: #10b981;
+  --text-primary: #f0f4f8;
+  --text-secondary: #cbd5e1;
+}
+
+/* High Contrast Mode - Accessibility */
+.high-contrast {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --card-foreground: #ffffff;
+  --popover: #0a0a0a;
+  --popover-foreground: #ffffff;
+  --primary: #00ff00;
+  --primary-foreground: #000000;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #2a2a2a;
+  --muted-foreground: #cccccc;
+  --accent: #00ff00;
+  --accent-foreground: #000000;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --border: #ffffff;
+  --input: #1a1a1a;
+  --ring: #00ff00;
+  --chart-1: #00ff00;
+  --chart-2: #00ffff;
+  --chart-3: #ffff00;
+  --chart-4: #ff00ff;
+  --chart-5: #ff0000;
+  --sidebar: #000000;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00ff00;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #00ff00;
+  --sidebar-border: #ffffff;
+  --sidebar-ring: #00ff00;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  
+  /* Display / Page Titles - 30px serif, institutional weight */
+  h1 {
+    @apply text-[30px] font-serif font-semibold tracking-[-0.3px] leading-snug mb-3 text-foreground;
+  }
+  
+  /* Accent Serif Heading - 22px for reports */
+  .h1-accent {
+    @apply text-[22px] font-serif font-semibold tracking-[-0.2px] text-foreground mb-2;
+  }
+  
+  /* Section Headers - 18px medium weight */
+  h2 {
+    @apply text-[18px] font-medium text-muted-foreground border-b border-border pb-2.5 mb-4;
+  }
+  
+  /* Subsection Headers */
+  h3 {
+    @apply text-base font-medium text-foreground mb-2;
+  }
+  
+  /* Institutional Metadata Footer */
+  .institutional-footer {
+    @apply text-xs text-muted-foreground space-y-1 border-t border-border pt-3;
+  }
+  
+  /* Body Text */
+  p {
+    @apply text-sm leading-6 text-foreground/90;
+  }
+  
+  /* KPI Numbers - 24px tabular, zero variance */
+  .kpi-value {
+    @apply text-[24px] font-semibold font-mono leading-none text-foreground;
+  }
+  
+  /* Micro Labels - 11px uppercase tight */
+  .label-micro {
+    @apply text-[11px] uppercase tracking-widest text-muted-foreground font-medium;
+  }
+  
+  /* Table Header - 11px institutional */
+  .table-header {
+    @apply text-[11px] uppercase tracking-widest font-medium text-muted-foreground;
+  }
+  
+  /* Table Data - 13px right-aligned */
+  .table-data {
+    @apply text-[13px] font-mono text-foreground text-right;
+  }
+  
+  /* Institutional micro-interactions: 150ms smooth */
+  button, a, input, select, textarea {
+    @apply transition-all duration-150 ease-in-out;
+  }
+  
+  /* Precise hover states */
+  button:hover {
+    @apply opacity-100 scale-[1.01];
+  }
+  
+  /* Table row hover */
+  table tbody tr:hover {
+    @apply transition-colors duration-150;
+  }
+  
+  /* Remove default scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-accent rounded;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent/80;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+
+/* Institutional Auth Page Animations */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out;
+}

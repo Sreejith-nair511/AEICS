@@ -1,0 +1,23 @@
+# v0 runtime files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+
+# Common ignores
+node_modules/
+.next/
+.env*.local
+.DS_Store
+
+#test files
+tests/
+auth-flow.test.tsx
+index.test.tsx
+permissions.test.tsx
+risk-engine.test.tsx
+run.mjs
+runner.ts
+stress-testing.test.ts
+validation.test.tsx
+# clerk configuration (can include secrets)
+/.clerk/
